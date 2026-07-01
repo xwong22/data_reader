@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Data Reader</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Data Reader</div>
+  <form id="loadForm" class="load-form">
+    <input id="pathInput" type="text" placeholder="/absolute/path/to/data.jsonl (or .csv / .xlsx)" autocomplete="off" spellcheck="false" />
+    <button type="submit">Load</button>
+    <button type="button" id="reloadBtn" title="Reload from disk">↻</button>
+  </form>
+  <div id="fileMeta" class="file-meta"></div>
+</header>
+
+<section id="filtersSection" class="filters" hidden>
+  <div class="filters-header">
+    <span>Filters</span>
+    <div class="spacer"></div>
+    <label class="limit-label">
+      Rows:
+      <input id="limitInput" type="number" min="1" max="500" value="10" />
+    </label>
+    <button type="button" id="addFilterBtn">+ Add filter</button>
+    <button type="button" id="applyBtn" class="primary">Apply</button>
+  </div>
+  <div id="filterList" class="filter-list"></div>
+</section>
+
+<section id="statsSection" class="stats" hidden>
+  <div class="stats-header">
+    <span>Token stats</span>
+    <span id="statsMeta" class="stats-meta"></span>
+    <div class="spacer"></div>
+    <label class="stats-scope">
+      Sample:
+      <input id="statsMaxRows" type="number" min="1" max="100000" value="5000" />
+    </label>
+    <button type="button" id="computeStatsBtn">Compute</button>
+    <button type="button" id="hideStatsBtn">Hide</button>
+  </div>
+  <div id="statsBody" class="stats-body"></div>
+</section>
+
+<main>
+  <div id="status" class="status"></div>
+  <div class="table-wrap">
+    <table id="dataTable">
+      <thead><tr id="headRow"></tr></thead>
+      <tbody id="bodyRows"></tbody>
+    </table>
+  </div>
+  <div id="pager" class="pager" hidden>
+    <button id="prevBtn">← Prev</button>
+    <span id="pageInfo"></span>
+    <button id="nextBtn">Next →</button>
+  </div>
+</main>
+
+<div id="cellModal" class="modal" hidden>
+  <div class="modal-inner">
+    <div class="modal-head">
+      <span id="modalTitle"></span>
+      <div>
+        <button id="copyBtn">Copy</button>
+        <button id="closeBtn">Close</button>
+      </div>
+    </div>
+    <pre id="modalBody"></pre>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
